@@ -1,4 +1,4 @@
-import { menuById, type Menu } from './menus';
+import { MENUS, menuById, type Menu } from './menus';
 import { methodById, type Step } from './methods';
 
 /** Kapasitas penampung grinder One Two Cups SY-002. */
@@ -159,4 +159,58 @@ export function beanProfile(robustaPct: number): string {
 export function fmtTime(sec: number): string {
   const s = Math.max(0, Math.floor(sec));
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+}
+
+// ---------- Target mililiter ----------
+
+/** Ruang kosong di bibir gelas supaya tidak tumpah. */
+export const HEADSPACE = 0.07;
+
+export type Fit = 'pas' | 'besar' | 'kecil';
+
+export interface Suggestion {
+  menu: Menu;
+  dose: number;
+  methodId: string;
+  methodWhy: string;
+  fit: Fit;
+  /** Isi gelas hasil akhir (cairan + es), ml. */
+  fillMl: number;
+  loads: number;
+}
+
+/** Isi gelas sebanding dengan dosis: isi = dosis × (rasio − 2 + bahan tambahan + es di gelas). */
+export function perGramOfCoffee(menu: Menu, ratio: number, sweet: 0 | 1 | 2): number {
+  const adds = menu.addIns.reduce((s, a) => s + a.perG * (a.sweet ? SWEET_FACTOR[sweet] : 1), 0);
+  return ratio - 2 + adds + menu.glassIcePerG;
+}
+
+export function doseForVolume(menu: Menu, sweet: 0 | 1 | 2, volumeMl: number): number {
+  const fill = volumeMl * (1 - HEADSPACE);
+  const raw = fill / perGramOfCoffee(menu, menu.ratio, sweet);
+  return clamp(Math.round(raw * 2) / 2, 5, 60);
+}
+
+/** Bed kopi tipis butuh langkah sedikit; bed tebal lebih terkendali dengan tuang berkala. */
+export function recommendMethod(menu: Menu, dose: number): { id: string; why: string } {
+  if (dose < 13) return { id: 'satu', why: 'Kopi sedikit, bed tipis. Satu tuangan panjang paling stabil dan tidak mudah tembus.' };
+  if (dose > 22) return { id: 'pulse', why: 'Kopi banyak, bed tebal dan lambat menetes. Tuangan kecil berkala menjaga ekstraksi merata.' };
+  return { id: menu.methodId, why: 'Takaran di kisaran biasa. Metode standar menu ini sudah paling seimbang.' };
+}
+
+export function suggest(volumeMl: number, sweet: 0 | 1 | 2): Suggestion[] {
+  return MENUS.map((menu) => {
+    const dose = doseForVolume(menu, sweet, volumeMl);
+    const r = dose / menu.dose;
+    const m = recommendMethod(menu, dose);
+    const fillMl = Math.round(dose * perGramOfCoffee(menu, menu.ratio, sweet));
+    const fit: Fit = r > 1.35 ? 'besar' : r < 0.75 ? 'kecil' : 'pas';
+    return {
+      menu, dose, methodId: m.id, methodWhy: m.why, fit, fillMl,
+      loads: Math.max(1, Math.ceil(dose / GRINDER_CAPACITY_G)),
+      score: Math.abs(Math.log(r)),
+    };
+  })
+    .sort((a, b) => a.score - b.score)
+    .map(({ score: _s, ...s }) => s);
 }

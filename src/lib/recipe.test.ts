@@ -83,3 +83,50 @@ describe('langkah timer', () => {
     expect(big.totalSec).toBeGreaterThan(small.totalSec);
   });
 });
+
+import { doseForVolume, suggest, perGramOfCoffee, recommendMethod, HEADSPACE } from './recipe';
+
+describe('target mililiter', () => {
+  it('isi gelas hasil hitung sesuai target (selisih paling jauh setengah gram kopi)', () => {
+    for (const m of MENUS) {
+      for (const v of [250, 300, 400, 500]) {
+        const dose = doseForVolume(m, 1, v);
+        const r = compute({ ...defaultInputs(m.id), amount: dose });
+        const total = r.liquid + r.glassIce;
+        const target = v * (1 - HEADSPACE);
+        expect(Math.abs(total - target)).toBeLessThanOrEqual(perGramOfCoffee(m, m.ratio, 1) * 0.5 + 3);
+      }
+    }
+  });
+
+  it('target lebih besar butuh kopi lebih banyak', () => {
+    const m = menuById('aren');
+    expect(doseForVolume(m, 1, 500)).toBeGreaterThan(doseForVolume(m, 1, 300));
+  });
+
+  it('lebih manis berarti lebih sedikit kopi untuk gelas yang sama', () => {
+    const m = menuById('aren');
+    expect(doseForVolume(m, 2, 400)).toBeLessThan(doseForVolume(m, 0, 400));
+  });
+
+  it('daftar saran urut dari yang paling pas dan memuat semua menu', () => {
+    const s = suggest(400, 1);
+    expect(s).toHaveLength(MENUS.length);
+    expect(s[0].menu.id).toBe('aren');
+    expect(s.every((x) => !('score' in x))).toBe(true);
+  });
+
+  it('gelas kecil menandai menu besar sebagai terlalu kecil/besar dengan benar', () => {
+    const big = suggest(700, 1).find((x) => x.menu.id === 'panas')!;
+    expect(big.fit).toBe('besar');
+    const small = suggest(150, 1).find((x) => x.menu.id === 'aren')!;
+    expect(small.fit).toBe('kecil');
+  });
+
+  it('metode mengikuti ukuran bed kopi', () => {
+    const m = menuById('hitam');
+    expect(recommendMethod(m, 10).id).toBe('satu');
+    expect(recommendMethod(m, 15).id).toBe(m.methodId);
+    expect(recommendMethod(m, 30).id).toBe('pulse');
+  });
+});

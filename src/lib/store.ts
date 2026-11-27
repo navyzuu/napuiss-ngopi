@@ -13,6 +13,7 @@ export interface Prefs {
 export interface Saved {
   inputs: Inputs;
   prefs: Prefs;
+  targetMl: number;
 }
 
 const DEFAULT_PREFS: Prefs = { sound: true, vibrate: true, keepAwake: true };
@@ -25,8 +26,8 @@ export function load(): Saved {
   const base = defaultInputs(MENUS[0].id);
   try {
     const raw = localStorage.getItem(KEY);
-    if (!raw) return { inputs: base, prefs: DEFAULT_PREFS };
-    const j = JSON.parse(raw) as { inputs?: Partial<Inputs>; prefs?: Partial<Prefs> };
+    if (!raw) return { inputs: base, prefs: DEFAULT_PREFS, targetMl: 400 };
+    const j = JSON.parse(raw) as { inputs?: Partial<Inputs>; prefs?: Partial<Prefs>; targetMl?: number };
     const i = j.inputs ?? {};
     const menu = MENUS.find((m) => m.id === i.menuId) ?? MENUS[0];
     const d = defaultInputs(menu.id);
@@ -46,9 +47,9 @@ export function load(): Saved {
       vibrate: p.vibrate !== false,
       keepAwake: p.keepAwake !== false,
     };
-    return { inputs, prefs };
+    return { inputs, prefs, targetMl: Math.round(num(j.targetMl, 150, 700, 400) / 10) * 10 };
   } catch {
-    return { inputs: base, prefs: DEFAULT_PREFS };
+    return { inputs: base, prefs: DEFAULT_PREFS, targetMl: 400 };
   }
 }
 

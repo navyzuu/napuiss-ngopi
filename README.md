@@ -24,10 +24,17 @@ docker compose up -d --build     # melayani di 127.0.0.1:8080
 Arahkan reverse proxy atau tunnel ke `127.0.0.1:8080` untuk `ngopi.napuiss.my.id`.
 Berkas statis di `dist/` juga bisa dilayani langsung oleh nginx/Caddy; `deploy/nginx.conf` berisi pengaturan cache dan header yang dipakai.
 
+## Fitur
+
+- **Racik:** pilih menu, campuran biji, rasio, dan metode tuang.
+- **Target:** isi ukuran gelas (ml), dapat kopi yang dibutuhkan, rasio, metode, dan menu yang paling pas.
+- **Seduh:** timer per langkah dengan target berat di timbangan.
+- **Rasa:** panduan memperbaiki rasa dan kalibrasi gilingan.
+
 ## Cara kerja takaran
 
 - `src/lib/menus.ts`: menu dan angka per gram kopi. Tambah menu baru di sini.
 - `src/lib/methods.ts`: metode tuang. Waktu dan target gram dihitung dari dosis dan air.
-- `src/lib/recipe.ts`: rumus (suhu dari campuran biji, langkah gilingan, pembagian giling karena penampung grinder 19 g).
+- `src/lib/recipe.ts`: rumus (isi gelas = dosis x (rasio - 2 + bahan tambahan + es), jadi target ml bisa dibalik ke dosis; suhu dari campuran biji, langkah gilingan, pembagian giling karena penampung grinder 19 g).
 
 Semua angka adalah titik awal. Sesuaikan dengan lidah Anda lewat tab Rasa.
