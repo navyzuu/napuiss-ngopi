@@ -21,6 +21,14 @@ npm run preview    # coba hasil build
 docker compose up -d --build     # melayani di 127.0.0.1:5161
 ```
 
+Kalau server sulit mengunduh paket (npm lambat), build di laptop lalu layani hasilnya saja:
+
+```bash
+npm run build
+# kirim dist/ dan deploy/ ke server, lalu di server:
+docker compose -f docker-compose.static.yml up -d
+```
+
 Arahkan reverse proxy atau tunnel ke `127.0.0.1:5161` untuk `ngopi.napuiss.my.id`.
 Berkas statis di `dist/` juga bisa dilayani langsung oleh nginx/Caddy; `deploy/nginx.conf` berisi pengaturan cache dan header yang dipakai.
 

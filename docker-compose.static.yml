@@ -1,0 +1,13 @@
+# Layani hasil build yang sudah jadi (dist/) tanpa build di server.
+# Dipakai di server dengan unduhan lambat: build di laptop, kirim dist/, lalu
+#   docker compose -f docker-compose.static.yml up -d
+services:
+  ngopi:
+    image: nginx:alpine
+    container_name: napuiss-ngopi
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5161:80"
+    volumes:
+      - ./dist:/usr/share/nginx/html:ro
+      - ./deploy/nginx.conf:/etc/nginx/conf.d/default.conf:ro
