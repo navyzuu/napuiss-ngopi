@@ -4,4 +4,4 @@ services:
     container_name: napuiss-ngopi
     restart: unless-stopped
     ports:
-      - "127.0.0.1:8080:80"   # diteruskan oleh reverse proxy / tunnel ke ngopi.napuiss.my.id
+      - "127.0.0.1:5161:80"   # diteruskan oleh reverse proxy / tunnel ke ngopi.napuiss.my.id

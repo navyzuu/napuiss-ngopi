@@ -18,10 +18,10 @@ npm run preview    # coba hasil build
 ## Deploy (server sendiri)
 
 ```bash
-docker compose up -d --build     # melayani di 127.0.0.1:8080
+docker compose up -d --build     # melayani di 127.0.0.1:5161
 ```
 
-Arahkan reverse proxy atau tunnel ke `127.0.0.1:8080` untuk `ngopi.napuiss.my.id`.
+Arahkan reverse proxy atau tunnel ke `127.0.0.1:5161` untuk `ngopi.napuiss.my.id`.
 Berkas statis di `dist/` juga bisa dilayani langsung oleh nginx/Caddy; `deploy/nginx.conf` berisi pengaturan cache dan header yang dipakai.
 
 ## Fitur
