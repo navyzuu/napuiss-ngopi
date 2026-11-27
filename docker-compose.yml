@@ -1,0 +1,7 @@
+services:
+  ngopi:
+    build: .
+    container_name: napuiss-ngopi
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:80"   # diteruskan oleh reverse proxy / tunnel ke ngopi.napuiss.my.id

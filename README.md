@@ -1,0 +1,33 @@
+# Napuiss Ngopi
+
+Kalkulator takaran dan timer seduh V60 untuk es kopi hitam, es kopi susu gula aren, dan menu lain.
+PWA: bisa dibuka di browser dan dipasang ke layar utama HP, jalan offline.
+
+**Teknologi:** TypeScript, Preact, Vite. Hasil build sekitar 15 KB JS + 2,7 KB CSS (gzip) + font 44 KB. Tanpa backend.
+
+## Jalankan
+
+```bash
+npm install
+npm run dev        # pengembangan
+npm test           # tes logika resep dan timer
+npm run build      # hasil di dist/
+npm run preview    # coba hasil build
+```
+
+## Deploy (server sendiri)
+
+```bash
+docker compose up -d --build     # melayani di 127.0.0.1:8080
+```
+
+Arahkan reverse proxy atau tunnel ke `127.0.0.1:8080` untuk `ngopi.napuiss.my.id`.
+Berkas statis di `dist/` juga bisa dilayani langsung oleh nginx/Caddy; `deploy/nginx.conf` berisi pengaturan cache dan header yang dipakai.
+
+## Cara kerja takaran
+
+- `src/lib/menus.ts`: menu dan angka per gram kopi. Tambah menu baru di sini.
+- `src/lib/methods.ts`: metode tuang. Waktu dan target gram dihitung dari dosis dan air.
+- `src/lib/recipe.ts`: rumus (suhu dari campuran biji, langkah gilingan, pembagian giling karena penampung grinder 19 g).
+
+Semua angka adalah titik awal. Sesuaikan dengan lidah Anda lewat tab Rasa.
