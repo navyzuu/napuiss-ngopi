@@ -12,6 +12,7 @@
   --muted: #5f4a3b;
   --aren: #a85a0c;
   --aren-ink: #fff;
+  --aren-text: #8c4a07; /* aksen untuk teks kecil di atas latar es: kontras 5.6:1 */
   --susu: #fbfcfa;
   --focus: #0b5cad;
 
@@ -81,7 +82,7 @@ h2 { margin: 0 0 4px; font-size: 1.05rem; font-weight: 700; letter-spacing: -0.0
 .big dt { color: var(--muted); font-size: .9rem; }
 .big dd { margin: 0; font-size: 1.1rem; font-weight: 600; }
 .big .num { font-size: 2.6rem; font-weight: 800; line-height: 1; letter-spacing: -0.03em; }
-.big .sub { font-size: 1rem; font-weight: 600; color: var(--aren); margin-left: 4px; }
+.big .sub { font-size: 1rem; font-weight: 600; color: var(--aren-text); margin-left: 4px; }
 .big .word { font-size: 1.3rem; font-weight: 700; line-height: 1.2; }
 
 .ledger { list-style: none; margin: 0; padding: 0; border-top: 1.5px solid var(--ink); }
@@ -123,7 +124,7 @@ input[type=range] { width: 100%; accent-color: var(--aren); height: 36px; }
 .stepper label { display: flex; align-items: center; justify-content: center; gap: 6px; border-inline: 1.5px solid var(--ink); }
 .stepper input { width: 4.5ch; border: 0; background: transparent; text-align: center; font-size: 1.3rem; font-weight: 700; padding: 0; }
 .stepper .aff { color: var(--muted); font-weight: 600; }
-.link { border: 0; background: none; padding: 0; color: var(--aren); text-decoration: underline; font-weight: 600; }
+.link { border: 0; background: none; padding: 0; color: var(--aren-text); text-decoration: underline; font-weight: 600; }
 
 .methods { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .method { min-height: 48px; padding: 6px 12px; border-radius: var(--r); border: 1.5px solid var(--embun); background: transparent; font-weight: 600; text-align: left; }
@@ -137,7 +138,7 @@ input[type=range] { width: 100%; accent-color: var(--aren); height: 36px; }
 .now { min-height: 7.5rem; margin: 10px 0 8px; }
 .now h2 { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.02em; }
 .now p { margin: 4px 0; max-width: 46ch; }
-.upnext { color: var(--aren); font-weight: 700; }
+.upnext { color: var(--aren-text); font-weight: 700; }
 .scale { margin: 6px 0 14px; }
 .track { height: 14px; border-radius: 7px; background: var(--embun); overflow: hidden; }
 .fill { height: 100%; background: var(--aren-layer); transition: width .4s ease; }
