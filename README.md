@@ -1,4 +1,4 @@
-# Napuiss Ngopi
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme-banner-dark.svg"><img src="docs/readme-banner-light.svg" width="100%" alt="napuiss-ngopi: kalkulator takaran dan timer seduh V60"></picture></p>
 
 Kalkulator takaran dan timer seduh V60 untuk es kopi hitam, es kopi susu gula aren, dan menu lain.
 PWA: bisa dibuka di browser dan dipasang ke layar utama HP, jalan offline.
@@ -46,3 +46,7 @@ Berkas statis di `dist/` juga bisa dilayani langsung oleh nginx/Caddy; `deploy/n
 - `src/lib/recipe.ts`: rumus (isi gelas = dosis x (rasio - 2 + bahan tambahan + es), jadi target ml bisa dibalik ke dosis; suhu dari campuran biji, langkah gilingan, pembagian giling karena penampung grinder 19 g).
 
 Semua angka adalah titik awal. Sesuaikan dengan lidah Anda lewat tab Rasa.
+
+## Lisensi
+
+MIT. Lihat [LICENSE](LICENSE).
